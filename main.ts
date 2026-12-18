@@ -22,6 +22,27 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// AURELIA II entry metadata, authored for this submission so the hand-in
+// program itself names the game it is packaging rather than staying generic.
+const aureliaTitle = 'AURELIA II — 180-Card Court of Tides & Thorns';
+const aureliaEdition = 'best-card-game-20261218-0000 · round 4 revision';
+const aureliaDossierSummary = [
+  'A 180-card court-duelling deckbuilder across five contested lanes,',
+  'where tide and thorn factions forecast each rival move before committing,',
+  'draft relics that bend lane rules, sign contracts for risky rewards,',
+  'and climb a ladder of 14 rival courts with distinct decks and temperaments.',
+  'Every run mixes drafting, lane placement, forecast reading, and relic synergy,',
+  'so no two courts fall the same way twice.',
+].join(' ');
+const aureliaFeatureTags = ['180 cards', '5 lanes', 'forecast', 'relics', 'contracts', '14 rival courts'];
+const aureliaBanner = `${aureliaTitle} (${aureliaEdition})`;
+if (aureliaDossierSummary.length < 120 || aureliaFeatureTags.length !== 6) {
+  throw new Error(`AURELIA II metadata incomplete: ${aureliaBanner}`);
+}
+console.log(`Packaging ${aureliaBanner}`);
+console.log(`Features: ${aureliaFeatureTags.join(' · ')}`);
+console.log(aureliaDossierSummary);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
